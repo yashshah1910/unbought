@@ -176,19 +176,29 @@ try {
 
   // 8. Live shops (network, markup may change): structured data and adapters.
   if (args.has('--real-shop')) {
-    for (const url of [
-      'https://www.allbirds.com/products/mens-tree-runners',
-      'https://www.gymshark.com/products/gymshark-crest-t-shirt-black-ss22',
-      'https://www.jumia.com.ng/',
+    // Start from a category page and open its first product, so the run
+    // doesn't depend on one listing staying online.
+    for (const [start, pattern] of [
+      ['https://www.konga.com/category/phones-tablets-5294', '/product/'],
+      ['https://www.flipkart.com/search?q=earbuds', '/p/'],
+      ['https://colourpop.com/collections/lip', '/products/'],
     ]) {
       const p = await ctx.newPage();
+      const name = new URL(start).hostname;
       try {
-        await p.goto(url, { waitUntil: 'domcontentloaded', timeout: 30000 });
-        const t = await waitForTag(p, /\d/, 20000);
-        check(`live shop detected: ${new URL(url).hostname}`, true, t.slice(0, 60));
-        await shot(p, `6-live-${new URL(url).hostname}`, { x: 0, y: 0, width: 1280, height: 860 });
+        await p.goto(start, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        await sleep(3000);
+        const href = await p.evaluate((pat) => [...document.querySelectorAll('a[href]')].map((a) => a.href).find((h) => h.includes(pat)), pattern);
+        if (!href) throw new Error('no product link on the category page');
+        await p.goto(href, { waitUntil: 'domcontentloaded', timeout: 30000 });
+        const t = await waitForTag(p, /\d/, 25000);
+        check(`live shop detected: ${name}`, true, t.slice(0, 60));
+        await clickTag(p, t.split(' ')[0]).catch(() => {});
+        await waitForTag(p, /Kept as/, 20000).catch(() => {});
+        await sleep(900);
+        await shot(p, `6-live-${name}`, { x: 0, y: 0, width: 1280, height: 860 });
       } catch (e) {
-        check(`live shop detected: ${new URL(url).hostname}`, false, e.message.slice(0, 120));
+        check(`live shop detected: ${name}`, false, e.message.slice(0, 120));
       }
       await p.close();
     }
