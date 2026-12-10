@@ -3,6 +3,7 @@
 //   npm start  ->  http://localhost:8787
 import { createServer } from 'node:http';
 import { readFile, stat } from 'node:fs/promises';
+import { existsSync, readFileSync } from 'node:fs';
 import { join, extname, normalize } from 'node:path';
 import { PublicKey } from '@solana/web3.js';
 import { ROOT, loadConfig } from './config.js';
@@ -21,7 +22,21 @@ const cg = createCoinGecko({ apiKey: cfg.coingeckoKey, plan: cfg.coingeckoPlan |
 const devnet = connectionFor(cfg.rpcDevnet);
 const mainnet = connectionFor(cfg.rpcMainnet);
 let sponsor = null;
-try { sponsor = keypairFromSecret(cfg.devnetSponsor); } catch { console.warn('DEVNET_SPONSOR_SECRET is not a valid key; ignoring it'); }
+try {
+  const sponsorFile = join(ROOT, '.devnet-keys', 'sponsor.json');
+  sponsor = keypairFromSecret(cfg.devnetSponsor || (existsSync(sponsorFile) ? readFileSync(sponsorFile, 'utf8') : ''));
+} catch { console.warn('The devnet sponsor key is not valid; ignoring it'); }
+
+// Use the sponsor only while it can pay: an unfunded one would make every
+// devnet receipt fail with "may not be used to pay transaction fees".
+let sponsorCheck = { at: 0, funded: false };
+async function activeSponsor() {
+  if (!sponsor) return null;
+  if (Date.now() - sponsorCheck.at > 60_000) {
+    try { sponsorCheck = { at: Date.now(), funded: (await devnet.getBalance(sponsor.publicKey)) >= 100_000 }; } catch { sponsorCheck = { at: Date.now(), funded: false }; }
+  }
+  return sponsorCheck.funded ? sponsor : null;
+}
 
 const SNAPSHOT_PATH = join(ROOT, 'extension', 'data', 'snapshot.json');
 let snapshot = null;
@@ -113,7 +128,7 @@ const routes = {
     ok: true,
     coingecko: cg.plan,
     jupiterKey: !!cfg.jupiterKey,
-    devnetSponsor: sponsor ? sponsor.publicKey.toBase58() : null,
+    devnetSponsor: sponsor ? { address: sponsor.publicKey.toBase58(), funded: !!(await activeSponsor()) } : null,
     mainnet: cfg.allowMainnet ? 'enabled' : 'dry-run',
     assets: ASSETS.map((a) => ({ key: a.key, label: a.label, restricted: a.restricted || [] })),
   }),
@@ -131,6 +146,14 @@ const routes = {
       if (!snap) throw e;
       return { ...snap, liveError: String(e.message || e) };
     }
+  },
+
+  'GET /api/prices': async (q) => {
+    const allowed = new Set(ASSETS.map((a) => a.cgId));
+    const ids = String(q.get('ids') || '').split(',').filter((id) => allowed.has(id));
+    const vs = String(q.get('vs') || 'USD').split(',').filter((c) => /^[A-Za-z]{3}$/.test(c)).slice(0, 12);
+    if (!ids.length || !vs.length) throw bad('ids and vs are required');
+    return cg.simplePrice(ids, vs);
   },
 
   'GET /api/fair': async (q) => {
@@ -171,7 +194,7 @@ const routes = {
     if (!(usd > 0) || usd > 100_000) throw bad('usd must be between 0 and 100000');
     const memo = buildMemo({ jar: asset.key, amount: Number(body.amount), currency: body.currency, usd, hash: body.hash });
     if (network === 'devnet') {
-      const r = await buildDevnetReceipt(devnet, { owner, memo, sponsor });
+      const r = await buildDevnetReceipt(devnet, { owner, memo, sponsor: await activeSponsor() });
       return { network, memo, tx: toBase64(r.tx), lastValidBlockHeight: r.lastValidBlockHeight, sponsored: r.sponsored };
     }
     if (asset.noSwap) throw bad('The Dollars jar has no swap on mainnet; pick another jar');

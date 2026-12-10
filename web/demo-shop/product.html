@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kettle &amp; Co. (demo shop)</title>
+  <link rel="stylesheet" href="/demo-shop/shop.css">
+</head>
+<body>
+  <main class="wrap" id="main"></main>
+  <script type="module">
+    import { PRODUCTS, money, currentCurrency } from '/demo-shop/products.js';
+    import { header, cart, saveCart } from '/demo-shop/chrome.js';
+    const ccy = currentCurrency();
+    const p = PRODUCTS.find((x) => x.id === new URLSearchParams(location.search).get('id')) || PRODUCTS[0];
+    document.title = `${p.name} | Kettle & Co.`;
+    // Structured data, the way most real shops publish it (schema.org Product).
+    const ld = document.createElement('script');
+    ld.type = 'application/ld+json';
+    ld.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'Product', name: p.name, image: [p.image],
+      offers: { '@type': 'Offer', price: String(p.prices[ccy]), priceCurrency: ccy, availability: 'https://schema.org/InStock' } });
+    document.head.append(ld);
+    header();
+    document.getElementById('main').innerHTML = `
+      <div class="product">
+        <img src="${p.image}" alt="${p.name}">
+        <div>
+          <h1>${p.name}</h1>
+          <div class="price">${money(p.prices[ccy], ccy)}</div>
+          <p>${p.blurb}</p>
+          <button class="buy" id="add">Add to basket</button>
+          <p class="small">Free delivery over ${money(p.prices[ccy] * 2, ccy)}.</p>
+        </div>
+      </div>`;
+    document.getElementById('add').addEventListener('click', () => {
+      const c = cart(); c.push(p.id); saveCart(c);
+      location.href = `/demo-shop/checkout?ccy=${ccy}`;
+    });
+  </script>
+</body>
+</html>

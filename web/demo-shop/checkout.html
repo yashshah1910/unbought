@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Checkout | Kettle &amp; Co. (demo shop)</title>
+  <link rel="stylesheet" href="/demo-shop/shop.css">
+</head>
+<body>
+  <main class="wrap" id="main"></main>
+  <script type="module">
+    import { PRODUCTS, money, currentCurrency } from '/demo-shop/products.js';
+    import { header, cart, saveCart } from '/demo-shop/chrome.js';
+    header();
+    const ccy = currentCurrency();
+    const items = cart().map((id) => PRODUCTS.find((p) => p.id === id)).filter(Boolean);
+    const main = document.getElementById('main');
+    if (!items.length) {
+      main.innerHTML = '<h1>Your basket is empty</h1><p><a href="/demo-shop">Keep shopping</a></p>';
+    } else {
+      const sub = items.reduce((t, p) => t + p.prices[ccy], 0);
+      const ship = Math.round(sub * 0.03);
+      main.innerHTML = `
+        <h1 style="font-weight:normal">Checkout</h1>
+        <div class="checkout">
+          <form onsubmit="event.preventDefault(); alert('This is a demo shop: nothing was bought.');">
+            <label>Email <input type="email" placeholder="you@example.com"></label>
+            <label>Delivery address <input placeholder="Street, city"></label>
+            <button class="buy" type="submit">Place order</button>
+            <button class="buy" type="button" id="clear" style="background:#888">Empty basket</button>
+          </form>
+          <table class="cart-table">
+            ${items.map((p) => `<tr><td>${p.name}</td><td>${money(p.prices[ccy], ccy)}</td></tr>`).join('')}
+            <tr><td>Subtotal</td><td>${money(sub, ccy)}</td></tr>
+            <tr><td>Delivery</td><td>${money(ship, ccy)}</td></tr>
+            <tr class="total"><th>Order total</th><td><strong>${money(sub + ship, ccy)}</strong></td></tr>
+          </table>
+        </div>`;
+      document.getElementById('clear').addEventListener('click', () => { saveCart([]); location.reload(); });
+    }
+  </script>
+</body>
+</html>

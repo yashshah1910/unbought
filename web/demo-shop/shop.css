@@ -1,0 +1,31 @@
+/* "Kettle & Co.", a fictional shop for demos. Deliberately ordinary. */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Georgia, 'Times New Roman', serif; color: #222; background: #fff; }
+a { color: inherit; }
+.demo-note { background: #222; color: #fff; font: 13px/1.4 system-ui, sans-serif; padding: 8px 16px; text-align: center; }
+.demo-note a { color: #fff; }
+.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 32px; border-bottom: 1px solid #e5e5e5; gap: 16px; flex-wrap: wrap; }
+.top .name { font-size: 26px; font-style: italic; text-decoration: none; }
+.top nav { display: flex; gap: 18px; align-items: center; font: 15px system-ui, sans-serif; }
+.top select { font: inherit; padding: 4px 6px; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 28px 32px 60px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 28px; }
+.card { text-decoration: none; display: block; }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-radius: 4px; }
+.card h3 { font-size: 18px; margin: 10px 0 4px; font-weight: normal; }
+.card .p { font: 600 16px system-ui, sans-serif; }
+.product { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
+.product img { width: 100%; border-radius: 4px; }
+.product h1 { font-weight: normal; font-size: 34px; margin: 0 0 8px; line-height: 1.15; }
+.product .price { font: 700 28px system-ui, sans-serif; margin: 12px 0; }
+.product p { font-size: 18px; line-height: 1.5; color: #444; }
+.buy { font: 600 16px system-ui, sans-serif; background: #222; color: #fff; border: 0; padding: 14px 28px; border-radius: 4px; cursor: pointer; }
+.cart-table { width: 100%; border-collapse: collapse; font: 16px system-ui, sans-serif; }
+.cart-table td, .cart-table th { padding: 12px 8px; border-bottom: 1px solid #eee; text-align: left; }
+.cart-table td:last-child, .cart-table th:last-child { text-align: right; }
+.cart-table tr.total th, .cart-table tr.total td { font-size: 20px; border-bottom: 0; }
+.checkout { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; }
+.checkout form { display: grid; gap: 10px; font: 15px system-ui, sans-serif; }
+.checkout input { font: inherit; padding: 10px; border: 1px solid #ccc; border-radius: 4px; }
+.small { font: 13px system-ui, sans-serif; color: #777; }
+@media (max-width: 760px) { .product, .checkout { grid-template-columns: 1fr; } .top, .wrap { padding-left: 16px; padding-right: 16px; } }

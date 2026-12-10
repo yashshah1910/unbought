@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unbought</title>
+  <link rel="icon" href="/brand/icon32.png">
+  <link rel="stylesheet" href="/brand/tokens.css">
+  <style>
+    body { background: var(--tag); color: #1D2433; }
+    main { max-width: 720px; margin: 0 auto; padding: 56px 24px 64px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; }
+    .logo img { width: 40px; height: 40px; }
+    h1 { font-size: clamp(44px, 9vw, 92px); line-height: .92; font-stretch: 70%; font-weight: 800; margin: 36px 0 18px; letter-spacing: -.02em; }
+    p { font-size: 19px; max-width: 56ch; }
+    ol { font-size: 17px; padding-left: 22px; line-height: 1.6; }
+    code { background: rgba(29,36,51,.1); padding: 1px 6px; border-radius: 6px; }
+    .links { display: flex; gap: 14px; flex-wrap: wrap; margin: 28px 0; }
+    .btn-primary { background: #1D2433; color: #FFD83D; box-shadow: 0 3px 0 rgba(29,36,51,.4); }
+    .btn-quiet { color: #1D2433; font-weight: 650; }
+    small { display: block; margin-top: 40px; font-size: 13px; }
+    small a { color: inherit; }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="logo"><img src="/brand/icon128.png" alt=""> Unbought</div>
+    <h1>The things you don't buy can grow.</h1>
+    <p>At checkout, Unbought shows what that money would be worth if you had put it into gold, the S&amp;P 500, Bitcoin or dollars instead, in your own currency. Skip it, and it lands in your jar, with a receipt on Solana.</p>
+    <div class="links">
+      <a class="btn-primary" href="/demo-shop">Open the demo shop</a>
+      <a class="btn-quiet" href="/stack">Stack a price by hand</a>
+    </div>
+    <ol>
+      <li>Load the <code>extension</code> folder in Chrome (chrome://extensions, Developer mode, Load unpacked).</li>
+      <li>Keep this server running (<code>npm start</code>).</li>
+      <li>Open any product or checkout page, or the demo shop.</li>
+    </ol>
+    <small>Past results don't predict future ones. You pick the jar; Unbought gives no financial advice. <a href="https://www.coingecko.com/?utm_source=unbought&amp;utm_medium=referral">Price data by CoinGecko</a>.</small>
+  </main>
+</body>
+</html>
