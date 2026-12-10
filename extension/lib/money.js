@@ -164,6 +164,9 @@ const REGION_CURRENCY = {
   AE: 'AED', SA: 'SAR', IL: 'ILS', UA: 'UAH', CL: 'CLP', PK: 'PKR', BD: 'BDT', CN: 'CNY',
 };
 
+/** Countries we can name in settings (region codes). */
+export const REGIONS = Object.keys(REGION_CURRENCY).concat(['KE', 'EG', 'GH', 'CO', 'PE', 'MA']).sort();
+
 export function regionFromLocale(locale) {
   const m = String(locale || '').match(/[-_]([A-Za-z]{2})\b/);
   return m ? m[1].toUpperCase() : null;
