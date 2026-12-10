@@ -19,8 +19,23 @@ import {
 
 const cfg = loadConfig();
 const cg = createCoinGecko({ apiKey: cfg.coingeckoKey, plan: cfg.coingeckoPlan || undefined });
-const devnet = connectionFor(cfg.rpcDevnet);
-const mainnet = connectionFor(cfg.rpcMainnet);
+let devnet = connectionFor(cfg.rpcDevnet);
+let mainnet = connectionFor(cfg.rpcMainnet);
+const GENESIS = {
+  '5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d': 'mainnet',
+  'EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG': 'devnet',
+};
+let customRpc = null;
+async function adoptGenericRpc() {
+  if (!cfg.rpcAny) return;
+  try {
+    const c = connectionFor(cfg.rpcAny);
+    const cluster = GENESIS[await c.getGenesisHash()];
+    if (cluster === 'mainnet') mainnet = c;
+    if (cluster === 'devnet') devnet = c;
+    customRpc = cluster || 'unknown cluster (ignored)';
+  } catch { customRpc = 'unreachable (ignored)'; }
+}
 let sponsor = null;
 try {
   const sponsorFile = join(ROOT, '.devnet-keys', 'sponsor.json');
@@ -286,10 +301,12 @@ export const server = createServer(async (req, res) => {
 });
 
 if (process.argv[1] && process.argv[1].endsWith(join('server', 'index.js'))) {
-  await cg.detectPlan().catch(() => {});
+  if (!cfg.coingeckoPlan) await cg.detectPlan().catch(() => {});
+  await adoptGenericRpc();
   server.listen(cfg.port, cfg.host, () => {
     console.log(`Unbought is running at http://localhost:${cfg.port}`);
     console.log(`  CoinGecko: ${cg.plan === 'none' ? 'no key (public API, rate-limited; snapshot fallback)' : `${cg.plan} key`}`);
+    console.log(`  SOLANA_RPC_URL: ${customRpc || 'not set (public endpoints)'}`);
     console.log(`  Jupiter key: ${cfg.jupiterKey ? 'yes' : 'no (keyless)'}`);
     console.log(`  Devnet fee sponsor: ${sponsor ? sponsor.publicKey.toBase58() : 'none (wallet pays its own devnet fee)'}`);
     console.log(`  Mainnet: ${cfg.allowMainnet ? 'ENABLED (real swaps)' : 'dry run only'}`);
