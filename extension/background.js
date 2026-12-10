@@ -108,6 +108,16 @@ async function jarPrices(currencies) {
   return { prices: out, source: 'snapshot', snapshotDate: snap.createdAt };
 }
 
+/** Live price of one jar in one currency: the same source the jar values with. */
+async function livePrice(jar, currency, fallback) {
+  try {
+    const { prices } = await jarPrices([currency]);
+    const v = prices?.[currency]?.[jar];
+    if (v > 0) return v;
+  } catch { /* use the fallback */ }
+  return fallback;
+}
+
 // ---- Skips
 const newId = () => `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -125,7 +135,7 @@ async function makeDraft({ jar, item, comparison }) {
     currency: comparison.currency,
     usd: Number(comparison.usd),
     jar: asset.key,
-    priceAtSkip: Number(comparison.priceNow),
+    priceAtSkip: await livePrice(asset.key, comparison.currency, Number(comparison.priceNow)),
     hash,
   };
 }
@@ -186,7 +196,9 @@ async function onReceipt(r) {
       ...draft, ...real,
       jar: getAsset(r.jar) ? r.jar : draft.jar,
       usd: Number(r.usd) > 0 ? Number(r.usd) : draft.usd,
-      priceAtSkip: Number(r.priceAtSkip) > 0 ? Number(r.priceAtSkip) : draft.priceAtSkip,
+      priceAtSkip: getAsset(r.jar) && r.jar !== draft.jar
+        ? await livePrice(r.jar, draft.currency, Number(r.priceAtSkip) || draft.priceAtSkip)
+        : draft.priceAtSkip,
     });
   } else {
     return { ok: false };
