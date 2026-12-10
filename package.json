@@ -1,0 +1,23 @@
+{
+  "name": "unbought",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A browser extension that turns the things you don't buy into gold, S&P 500 or Bitcoin on Solana.",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "test": "node --test test/*.test.js",
+    "snapshot": "node scripts/snapshot.js",
+    "e2e": "node scripts/e2e.js"
+  },
+  "dependencies": {
+    "@solana/web3.js": "^1.98.4"
+  },
+  "devDependencies": {
+    "linkedom": "^0.18.12"
+  }
+}
