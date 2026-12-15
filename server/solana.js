@@ -71,7 +71,9 @@ export async function buildDevnetReceipt(connection, { owner, memo, sponsor }) {
     payerKey: payer,
     recentBlockhash: blockhash,
     instructions: [
-      ComputeBudgetProgram.setComputeUnitLimit({ units: 30_000 }),
+      // Memo with a signer measured 32k CU for a 48-byte receipt and 41k for
+      // 74 bytes on devnet; no priority fee is set, so headroom costs nothing.
+      ComputeBudgetProgram.setComputeUnitLimit({ units: 100_000 }),
       memoInstruction(memo, owner),
     ],
   }).compileToV0Message();
