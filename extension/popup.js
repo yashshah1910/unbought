@@ -40,6 +40,7 @@ async function summary() {
     online ? 'Unbought server running: live data and wallet page ready.' : 'Unbought server not running: live public data, no wallet page. Run npm start.'));
   parts.push(el('div', { class: 'foot' },
     el('span', {}, settings.mode === 'real' ? 'Mode: for real' : 'Mode: practice'),
+    el('a', { href: 'https://www.coingecko.com/?utm_source=unbought&utm_medium=referral', target: '_blank', rel: 'noopener' }, 'Price data by CoinGecko'),
     el('a', { href: 'jar.html#settings', target: '_blank' }, 'Settings')));
   return parts;
 }
