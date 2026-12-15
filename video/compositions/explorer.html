@@ -39,22 +39,21 @@
 
   </style>
   <div id="root" data-composition-id="explorer" data-width="1920" data-height="1080">
-    <div id="explorer-layer" class="clip" data-start="0" data-duration="9.2" data-track-index="0" style="position:absolute; inset:0">
+    <div id="explorer-layer" class="clip" data-start="0" data-duration="6.07" data-track-index="0" style="position:absolute; inset:0">
       <div class="head" id="explorer-head">
         <div class="hl">
           <div class="kicker" id="explorer-kicker">The receipt</div>
           <div class="title" id="explorer-title"><span class="w">On</span><span class="w">Solana,</span><span class="w">for</span><span class="w">anyone</span><span class="w">to</span><span class="w">check</span></div>
         </div>
         <div class="caps">
-          <div class="cap" id="explorer-cap0">The memo: <b>unbought:v1</b>, the jar, the amount and a salted hash.</div>
-          <div class="cap" id="explorer-cap1"><b>Never</b> what the item was. That stays in your browser.</div>
+          <div class="cap" id="explorer-cap0">The memo holds the jar, the amount and a salted hash. <b>Never</b> what the item was.</div>
         </div>
       </div>
     </div>
     <div class="win" id="explorer-win">
       <div class="bar"><div class="url" data-layout-ignore>explorer.solana.com</div><img class="ext" src="assets/fonts/icon128.png" alt="" /></div>
       <div class="view"><div class="cam" id="explorer-cam">
-          <video id="explorer-v-explorer" class="clip" src="assets/clips/explorer.mp4" data-start="0.00" data-duration="9.2" data-media-start="0.4" data-track-index="1" muted playsinline></video>
+          <video id="explorer-v-explorer" class="clip" src="assets/clips/explorer.mp4" data-start="0.00" data-duration="6.07" data-media-start="0.27" data-track-index="1" muted playsinline></video>
       </div></div>
     </div>
 
@@ -64,12 +63,10 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#explorer-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 0.1);
     tl.fromTo("#explorer-title .w", { opacity: 0, y: 18, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out", stagger: 0.06 }, 0.2);
-    tl.to("#explorer-head .hl", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 8.799999999999999);
-    tl.fromTo("#explorer-cap0", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.4);
-    tl.to("#explorer-cap0", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 4.35);
-    tl.fromTo("#explorer-cap1", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 4.6);
-    tl.to("#explorer-cap1", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 8.75);
-    tl.to("#explorer-cam", { scale: 1.5, x: -121.9, y: -201.1, duration: 1.2, ease: "power3.inOut" }, 0.6);
+    tl.to("#explorer-head .hl", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 5.67);
+    tl.fromTo("#explorer-cap0", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.27);
+    tl.to("#explorer-cap0", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 5.62);
+    tl.to("#explorer-cam", { scale: 1.5, x: -121.9, y: -201.1, duration: 0.8, ease: "power3.inOut" }, 0.4);
 
     window.__timelines["explorer"] = tl;
   </script>

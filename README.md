@@ -6,9 +6,9 @@ Unbought is a Chrome extension for the moment before you pay. On a product or ch
 
 Built for the Consumer track of the CoinGecko × Superteam "Long Tail" hackathon. The launch hook is **No-Buy January**.
 
-| Sticker on a live Nigerian shop (Konga) | The jar |
+| Sticker on a live shop (Allbirds) | The jar |
 |---|---|
-| ![Unbought on Konga](docs/screenshots/6-live-www.konga.com.png) | ![The jar](docs/screenshots/5-jar.png) |
+| ![Unbought on Allbirds](docs/screenshots/6-live-www.allbirds.com.png) | ![The jar](docs/screenshots/5-jar.png) |
 
 | Sticker on the demo shop | Stack page with the fair-price check |
 |---|---|

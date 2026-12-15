@@ -2,7 +2,7 @@
 
 Run `python3 build.py`, then `npx hyperframes check` and `npx hyperframes render`.
 The footage in assets/clips is the unpacked extension in Chromium, driven by a script
-against the local server (demo shop, devnet receipt, mainnet dry run) and a live Konga
+against the local server (demo shop, devnet receipt, mainnet dry run) and a live Allbirds
 product page (recorded 15 Dec 2026). It is not committed.
 """
 
@@ -68,6 +68,24 @@ COMMON_CSS = f"""
 """
 
 
+# The whole film runs at 1.5x: footage is pre-sped (assets/clips/*.mp4 are 1.5x), and every
+# time below is written in recording seconds and divided by SPEED.
+SPEED = 1.5
+
+
+def fast(x):
+    return round(x / SPEED, 2)
+
+
+def compress(text):
+    """Scale every timeline position, duration and stagger, and data-start/duration, by 1/SPEED."""
+    import re
+    text = re.sub(r'(duration|stagger): ([0-9.]+)', lambda m: f'{m.group(1)}: {fast(float(m.group(2)))}', text)
+    text = re.sub(r'\}, ([0-9.]+)\);', lambda m: f'}}, {fast(float(m.group(1)))});', text)
+    text = re.sub(r'data-(start|duration)="([0-9.]+)"', lambda m: f'data-{m.group(1)}="{fast(float(m.group(2)))}"', text)
+    return text
+
+
 def esc(s):
     return html.escape(s, quote=False)
 
@@ -103,7 +121,12 @@ def page_pt(x, y):
 def shot_scene(sid, kicker, title, url, clips, caps, notes=(), cams=(), enter=False, leave=False, share=None):
     """clips: (name, duration, media_start). caps: (html, start). notes: (text, start, dur, x, y, side)
     with x, y in film px. cams: (start, dur, scale, page_x, page_y): zoom so page point sits at the same
-    spot, scale 1 returns."""
+    spot, scale 1 returns. All times are recording seconds; they are divided by SPEED here."""
+    clips = [(n, fast(d), fast(ms)) for n, d, ms in clips]
+    caps = [(c, fast(t)) for c, t in caps]
+    notes = [(t, fast(st), fast(d), x, y, side) for t, st, d, x, y, side in notes]
+    cams = [(fast(st), fast(d), sc, px, py) for st, d, sc, px, py in cams]
+    share = (fast(share[0]), fast(share[1])) if share else None
     dur = round(sum(c[1] for c in clips) + 0.4, 2)
     vids, t = [], 0.0
     for name, d, ms in clips:
@@ -201,7 +224,7 @@ def intro():
     .line b {{ color: {PAPER}; font-weight: 700; }}
 """
     body = f"""    <div id="intro-a" class="clip" data-start="0" data-duration="5.6" data-track-index="0" style="position:absolute; inset:0">
-      <div class="q q1" id="intro-q1">{words("It's 11 pm. There's a")} <span class="w n">₦165,000</span> {words("phone in your cart.")}</div>
+      <div class="q q1" id="intro-q1">{words("It's 11 pm. There's a")} <span class="w n">$249</span> {words("watch in your cart.")}</div>
       <div class="q q2" id="intro-q2">{words("And January is No-Buy month.")}</div>
     </div>
     <div id="intro-b" class="clip" data-start="5.6" data-duration="5.8" data-track-index="0" style="position:absolute; inset:0">
@@ -221,16 +244,16 @@ def intro():
     tl.fromTo("#intro-mark", { scale: 1 }, { scale: 1.035, duration: 5.4, ease: "none" }, 5.9);
     tl.to("#intro-b .stage", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 11.1);
 """
-    return sid, dur, scene_file(sid, dur, body, js, css)
+    return sid, fast(dur), scene_file(sid, fast(dur), compress(body), compress(js), css)
 
 
 ENDPOINTS = [
-    ('"Put away 1, 3 or 5 years ago", priced in your own currency', '/coins/{id}/market_chart?vs_currency=ngn&days=1825'),
+    ('"Put away 1, 3 or 5 years ago", priced in your own currency', '/coins/{id}/market_chart?vs_currency={ccy}&days=1825'),
     ('Currencies CoinGecko has no history for, converted', '/exchange_rates'),
     ('The real Solana token for each jar: XAUt0, SPYx, cbBTC', '/rwas/{id}?tokens=true'),
     ('Fair-price check: the Jupiter quote vs CoinGecko', '/simple/price + /onchain/simple/networks/solana/token_price/{mint}'),
     ('Token decimals for that maths', '/onchain/networks/solana/tokens/{mint}'),
-    ('What your jar is worth today', '/simple/price?ids=...&vs_currencies=ngn'),
+    ('What your jar is worth today', '/simple/price?ids=...&vs_currencies={ccy}'),
 ]
 
 
@@ -255,7 +278,7 @@ def coingecko():
       <div class="h">
         <div class="kicker" id="cg-kicker">CoinGecko API</div>
         <div class="title" id="cg-title">{words("Every number on screen is CoinGecko's")}</div>
-        <div class="sub" id="cg-sub">History is pulled in the shopper's own currency, so a falling naira shows up in the numbers. The key stays in the local server, never in the browser.</div>
+        <div class="sub" id="cg-sub">History comes in the shopper's own currency (USD, NGN, INR, BRL and more), so a falling currency shows up in the numbers. The key stays in the local server, never in the browser.</div>
       </div>
       <div class="grid" id="cg-grid">
 {cards}
@@ -269,7 +292,7 @@ def coingecko():
     tl.fromTo("#cg-grid", { scale: 1 }, { scale: 1.02, transformOrigin: "50% 0%", duration: 9.8, ease: "none" }, 2.0);
     tl.to("#cg-layer > *", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 11.7);
 """
-    return sid, dur, scene_file(sid, dur, body, js, css)
+    return sid, fast(dur), scene_file(sid, fast(dur), compress(body), compress(js), css)
 
 
 SOLANA = [
@@ -316,7 +339,7 @@ def solana():
     tl.fromTo("#sol-grid", { scale: 1 }, { scale: 1.02, duration: 9.6, ease: "none" }, 1.0);
     tl.to("#sol-layer > *", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 10.7);
 """
-    return sid, dur, scene_file(sid, dur, body, js, css)
+    return sid, fast(dur), scene_file(sid, fast(dur), compress(body), compress(js), css)
 
 
 def endcard():
@@ -351,7 +374,7 @@ def endcard():
     tl.fromTo("#end-credit", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power2.out" }, 2.2);
     tl.fromTo("#end-mark", { scale: 1 }, { scale: 1.03, duration: 8.8, ease: "none" }, 0.2);
 """
-    return sid, dur, scene_file(sid, dur, body, js, css)
+    return sid, fast(dur), scene_file(sid, fast(dur), compress(body), compress(js), css)
 
 
 # Page points (CSS px of the 1280x668 page) used for zooms.
@@ -361,72 +384,66 @@ TAG_ROWS = (1276, 250)   # the open tag's price and rows; the right edge stays p
 def build():
     scenes = [intro()]
     scenes.append(shot_scene(
-        'konga', 'On a real shop', 'The tag swings in at the price',
-        'konga.com', [('konga', 17.5, 0.6)],
-        [('A live product page on <b>Konga</b>, Nigeria. Unbought reads the price from the page.', 0.4),
-         ('What <b>₦165,000</b> would be worth today if you\'d put it away instead.', 4.0),
-         ('<b>Same span for every jar</b>, and losses show as losses.', 8.4),
-         ('Kept as naira it\'s still ₦165,000. In gold: <b>₦1.1 million</b>.', 12.6)],
-        notes=[('Priced in naira, from CoinGecko history', 4.4, 2.8, 1060, 610, 'l'),
-               ('1 year ago: gold is down 19%', 7.4, 2.8, 1060, 610, 'l'),
-               ('5 years ago: gold is up 585%', 12.0, 3.6, 1060, 610, 'l')],
-        cams=[(3.9, 1.1, 1.6, *TAG_ROWS), (16.2, 1.0, 1, *TAG_ROWS)],
+        'liveshop', 'On a real shop', 'The tag swings in at the price',
+        'allbirds.com', [('liveshop', 17.5, 0.6)],
+        [('A live product page on <b>Allbirds</b>. Unbought reads the price from the page.', 0.4),
+         ('What <b>$112</b> would be worth today if you\'d put it away instead.', 4.0),
+         ('<b>Same span for every jar</b>, and losses show as losses.', 8.0),
+         ('Kept as cash it\'s still $112. In gold: <b>$229</b>.', 14.4)],
+        notes=[('Priced from CoinGecko history', 4.4, 2.8, 1060, 610, 'l'),
+               ('1 year ago: gold is down 14%', 7.8, 3.2, 1060, 610, 'l'),
+               ('5 years ago: gold is up 105%', 14.6, 2.8, 1060, 610, 'l')],
+        cams=[(3.9, 1.1, 1.6, *TAG_ROWS), (16.4, 1.0, 1, *TAG_ROWS)],
         enter=True))
     scenes.append(shot_scene(
         'onboarding', 'Setup', 'Three questions. No wallet needed.',
         'Unbought: welcome', [('onboarding', 15.2, 0.3)],
-        [('Your <b>currency</b> and country: prices use that currency\'s own history.', 0.4),
-         ('A <b>default jar</b>: gold, the S&P 500, Bitcoin or dollars.', 5.0),
-         ('<b>Practice</b> or for real. Practice never touches a wallet.', 8.6),
-         ('Then shop as you normally would.', 12.2)],
+        [('Your <b>currency</b>: prices use that currency\'s own history.', 0.4),
+         ('A <b>default jar</b>, then <b>practice</b> or for real. Practice never touches a wallet.', 5.6),
+         ('Then shop as you normally would.', 12.0)],
         cams=[(0.2, 1.0, 1.5, 640, 250), (13.6, 1.0, 1, 640, 250)]))
     scenes.append(shot_scene(
         'practice', 'Skip it, stack it', 'Practice: no wallet, no money moves',
-        'localhost:8787/demo-shop/product', [('practice', 21.2, 2.0)],
-        [('A demo shop: <b>₦45,000</b> earbuds. The tag waits as a small tab, then opens.', 0.4),
-         ('<b>Gold, S&P 500, Bitcoin, Dollars</b>, or kept as cash.', 4.4),
-         ('Switch between <b>1, 3 and 5 years</b> ago.', 7.6),
-         ('<b>Skip it, stack it:</b> the earbuds go in your Gold jar at today\'s price.', 14.6)],
+        'localhost:8787/demo-shop/product', [('practice', 20.9, 2.0)],
+        [('A demo shop: <b>$129</b> earbuds. The tag waits as a small tab, then opens.', 0.4),
+         ('Switch between <b>1, 3 and 5 years</b> ago. Same span for every jar.', 7.2),
+         ('<b>Skip it, stack it:</b> the earbuds go in your Gold jar at today\'s price.', 14.4)],
         notes=[('Your default jar comes first', 4.6, 2.8, 1060, 610, 'l'),
                ('1y, 3y, 5y: the same span for every jar', 7.8, 6.0, 1060, 486, 'l'),
                ('Added to your Gold jar', 18.0, 3.4, 1314, 960, 'l')],
         cams=[(2.4, 1.0, 1.6, *TAG_ROWS), (14.4, 0.9, 1, *TAG_ROWS)]))
     scenes.append(shot_scene(
         'checkout', 'At checkout', 'It opens by itself on the total',
-        'localhost:8787/demo-shop/checkout', [('checkout', 7.0, 0.3)],
+        'localhost:8787/demo-shop/checkout', [('checkout', 6.7, 0.3)],
         [('On cart and checkout pages, the tag <b>opens on the order total</b>.', 0.4)],
-        notes=[('Order total ₦28,840, read from the page', 2.9, 4.2, 1310, 300, 'l')]))
+        notes=[('Order total, read from the page', 2.9, 3.8, 1310, 300, 'l')]))
     scenes.append(shot_scene(
         'real', 'For real', 'Checked against CoinGecko, signed on Solana',
-        'localhost:8787/stack', [('real', 24.1, 0.4)],
-        [('Real mode opens the <b>stack page</b>: put the price into Gold.', 0.4),
-         ('<b>Fair-price check:</b> the Jupiter quote against CoinGecko\'s price for the same token.', 5.6),
-         ('The token is <b>verified by CoinGecko</b>: XAUt0, issued by Tether.', 10.4),
-         ('The wallet signs a <b>skip receipt on Solana devnet</b>. Confirmed in seconds.', 14.6)],
-        notes=[('Checked before you sign', 7.9, 4.0, 900, 759, 'r'),
-               ('Onchain receipt, saved to your jar', 19.6, 4.6, 1405, 618, 'r')],
-        cams=[(5.6, 1.0, 1.3, 640, 200), (18.6, 0.9, 1, 640, 200)]))
+        'localhost:8787/stack', [('real', 24.4, 0.4)],
+        [('Real mode opens the <b>stack page</b>: put the $249 into Gold.', 0.4),
+         ('<b>Fair-price check:</b> the Jupiter quote against CoinGecko. The token is <b>verified by CoinGecko</b>.', 7.4),
+         ('The wallet signs a <b>skip receipt on Solana devnet</b>. Confirmed in seconds.', 14.0)],
+        notes=[('Checked before you sign', 7.9, 4.6, 900, 759, 'r'),
+               ('Onchain receipt, saved to your jar', 20.8, 3.6, 1405, 618, 'r')],
+        cams=[(5.6, 1.0, 1.3, 640, 200), (20.0, 0.9, 1, 640, 200)]))
     scenes.append(shot_scene(
         'explorer', 'The receipt', 'On Solana, for anyone to check',
-        'explorer.solana.com', [('explorer', 8.8, 0.4)],
-        [('The memo: <b>unbought:v1</b>, the jar, the amount and a salted hash.', 0.4),
-         ('<b>Never</b> what the item was. That stays in your browser.', 4.6)],
+        'explorer.solana.com', [('explorer', 8.5, 0.4)],
+        [('The memo holds the jar, the amount and a salted hash. <b>Never</b> what the item was.', 0.4)],
         cams=[(0.6, 1.2, 1.5, 200, 330)]))
     scenes.append(shot_scene(
         'dryrun', 'Mainnet', 'The real swap, simulated',
         'localhost:8787/stack', [('dryrun', 14.0, 0.4)],
-        [('On mainnet the receipt rides with a <b>Jupiter v2 swap</b>: USDC into the jar\'s token.', 0.4),
-         ('<b>One v0 transaction:</b> the swap and the receipt land together or not at all.', 4.4),
-         ('<b>Built and simulated, never signed.</b> It fails here only because the test wallet holds no USDC.', 8.6)],
+        [('On mainnet the receipt rides with a <b>Jupiter v2 swap</b> in one v0 transaction.', 0.4),
+         ('<b>Built and simulated, never signed.</b> It fails here only because the test wallet holds no USDC.', 7.6)],
         cams=[(8.0, 1.0, 1.4, 640, 600)]))
     scenes.append(shot_scene(
         'jar', 'The jar', 'Everything you didn\'t buy, and what it\'s worth now',
-        'Unbought: your jar', [('jar', 19.2, 0.3)],
+        'Unbought: your jar', [('jar', 18.4, 0.3)],
         [('Each skip hangs as a tag: <b>the price crossed out, its value today</b>.', 0.4),
-         ('A <b>skip streak</b>, a <b>No-Buy January</b> calendar, a link to each <b>Solana receipt</b>.', 5.4),
-         ('<b>Make them real</b> turns practice skips into one signed transaction.', 10.4),
-         ('A <b>share card</b> that never shows your wallet address.', 14.8)],
-        share=(14.8, 4.8),
+         ('A <b>skip streak</b>, a <b>No-Buy January</b> calendar, and a link to each <b>Solana receipt</b>.', 6.4),
+         ('A <b>share card</b> that never shows your wallet address.', 13.6)],
+        share=(13.8, 4.6),
         leave=True))
     scenes.append(coingecko())
     scenes.append(solana())

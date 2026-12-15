@@ -39,7 +39,7 @@
 
   </style>
   <div id="root" data-composition-id="jar" data-width="1920" data-height="1080">
-    <div id="jar-layer" class="clip" data-start="0" data-duration="19.6" data-track-index="0" style="position:absolute; inset:0">
+    <div id="jar-layer" class="clip" data-start="0" data-duration="12.67" data-track-index="0" style="position:absolute; inset:0">
       <div class="head" id="jar-head">
         <div class="hl">
           <div class="kicker" id="jar-kicker">The jar</div>
@@ -47,36 +47,33 @@
         </div>
         <div class="caps">
           <div class="cap" id="jar-cap0">Each skip hangs as a tag: <b>the price crossed out, its value today</b>.</div>
-          <div class="cap" id="jar-cap1">A <b>skip streak</b>, a <b>No-Buy January</b> calendar, a link to each <b>Solana receipt</b>.</div>
-          <div class="cap" id="jar-cap2"><b>Make them real</b> turns practice skips into one signed transaction.</div>
-          <div class="cap" id="jar-cap3">A <b>share card</b> that never shows your wallet address.</div>
+          <div class="cap" id="jar-cap1">A <b>skip streak</b>, a <b>No-Buy January</b> calendar, and a link to each <b>Solana receipt</b>.</div>
+          <div class="cap" id="jar-cap2">A <b>share card</b> that never shows your wallet address.</div>
         </div>
       </div>
     </div>
     <div class="win" id="jar-win">
       <div class="bar"><div class="url" data-layout-ignore>Unbought: your jar</div><img class="ext" src="assets/fonts/icon128.png" alt="" /></div>
       <div class="view"><div class="cam" id="jar-cam">
-          <video id="jar-v-jar" class="clip" src="assets/clips/jar.mp4" data-start="0.00" data-duration="19.6" data-media-start="0.3" data-track-index="1" muted playsinline></video>
+          <video id="jar-v-jar" class="clip" src="assets/clips/jar.mp4" data-start="0.00" data-duration="12.67" data-media-start="0.2" data-track-index="1" muted playsinline></video>
       </div></div>
     </div>
 
-    <div id="jar-share" class="clip" data-start="14.8" data-duration="4.8" data-track-index="4" style="position:absolute; left:480px; top:320px; width:960px; height:504px; border-radius:10px; overflow:hidden; box-shadow:0 40px 120px rgba(0,0,0,0.6)"><img src="assets/clips/share.png" alt="" style="width:100%; height:100%; display:block" /></div>
+    <div id="jar-share" class="clip" data-start="9.2" data-duration="3.07" data-track-index="4" style="position:absolute; left:480px; top:320px; width:960px; height:504px; border-radius:10px; overflow:hidden; box-shadow:0 40px 120px rgba(0,0,0,0.6)"><img src="assets/clips/share.png" alt="" style="width:100%; height:100%; display:block" /></div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#jar-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 0.1);
     tl.fromTo("#jar-title .w", { opacity: 0, y: 18, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out", stagger: 0.06 }, 0.2);
-    tl.to("#jar-head .hl", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 19.200000000000003);
-    tl.fromTo("#jar-cap0", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.4);
-    tl.to("#jar-cap0", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 5.15);
-    tl.fromTo("#jar-cap1", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 5.4);
-    tl.to("#jar-cap1", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 10.15);
-    tl.fromTo("#jar-cap2", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 10.4);
-    tl.to("#jar-cap2", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 14.55);
-    tl.fromTo("#jar-cap3", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 14.8);
-    tl.to("#jar-cap3", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 19.150000000000002);
-    tl.fromTo("#jar-share", { opacity: 0, y: 60, rotation: -5, scale: 0.9 }, { opacity: 1, y: 0, rotation: -2, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 14.82);
-    tl.to("#jar-win", { y: 80, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power3.in" }, 19.150000000000002);
+    tl.to("#jar-head .hl", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 12.27);
+    tl.fromTo("#jar-cap0", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.27);
+    tl.to("#jar-cap0", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 4.02);
+    tl.fromTo("#jar-cap1", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 4.27);
+    tl.to("#jar-cap1", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 8.82);
+    tl.fromTo("#jar-cap2", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 9.07);
+    tl.to("#jar-cap2", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 12.22);
+    tl.fromTo("#jar-share", { opacity: 0, y: 60, rotation: -5, scale: 0.9 }, { opacity: 1, y: 0, rotation: -2, scale: 1, duration: 0.7, ease: "back.out(1.4)" }, 9.219999999999999);
+    tl.to("#jar-win", { y: 80, opacity: 0, filter: "blur(10px)", duration: 0.4, ease: "power3.in" }, 12.22);
 
     window.__timelines["jar"] = tl;
   </script>

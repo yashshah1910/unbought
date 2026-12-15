@@ -39,7 +39,7 @@
 
   </style>
   <div id="root" data-composition-id="checkout" data-width="1920" data-height="1080">
-    <div id="checkout-layer" class="clip" data-start="0" data-duration="7.4" data-track-index="0" style="position:absolute; inset:0">
+    <div id="checkout-layer" class="clip" data-start="0" data-duration="4.87" data-track-index="0" style="position:absolute; inset:0">
       <div class="head" id="checkout-head">
         <div class="hl">
           <div class="kicker" id="checkout-kicker">At checkout</div>
@@ -53,21 +53,21 @@
     <div class="win" id="checkout-win">
       <div class="bar"><div class="url" data-layout-ignore>localhost:8787/demo-shop/checkout</div><img class="ext" src="assets/fonts/icon128.png" alt="" /></div>
       <div class="view"><div class="cam" id="checkout-cam">
-          <video id="checkout-v-checkout" class="clip" src="assets/clips/checkout.mp4" data-start="0.00" data-duration="7.4" data-media-start="0.3" data-track-index="1" muted playsinline></video>
+          <video id="checkout-v-checkout" class="clip" src="assets/clips/checkout.mp4" data-start="0.00" data-duration="4.87" data-media-start="0.2" data-track-index="1" muted playsinline></video>
       </div></div>
     </div>
-    <div id="checkout-n0" class="clip note" data-start="2.9" data-duration="4.2" data-track-index="3" style="right: 610px; top: 272px"><div class="t">Order total ₦28,840, read from the page</div></div>
+    <div id="checkout-n0" class="clip note" data-start="1.93" data-duration="2.53" data-track-index="3" style="right: 610px; top: 272px"><div class="t">Order total, read from the page</div></div>
 
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#checkout-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 0.1);
     tl.fromTo("#checkout-title .w", { opacity: 0, y: 18, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out", stagger: 0.06 }, 0.2);
-    tl.to("#checkout-head .hl", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 7.0);
-    tl.fromTo("#checkout-n0 .t", { opacity: 0, x: 24, rotation: -4, filter: "blur(6px)" }, { opacity: 1, x: 0, rotation: 0, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.6)" }, 2.92);
-    tl.to("#checkout-n0 .t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 6.88);
-    tl.fromTo("#checkout-cap0", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.4);
-    tl.to("#checkout-cap0", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 6.95);
+    tl.to("#checkout-head .hl", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 4.47);
+    tl.fromTo("#checkout-n0 .t", { opacity: 0, x: 24, rotation: -4, filter: "blur(6px)" }, { opacity: 1, x: 0, rotation: 0, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.6)" }, 1.95);
+    tl.to("#checkout-n0 .t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 4.24);
+    tl.fromTo("#checkout-cap0", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.27);
+    tl.to("#checkout-cap0", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 4.42);
 
     window.__timelines["checkout"] = tl;
   </script>
