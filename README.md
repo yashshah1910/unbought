@@ -6,6 +6,12 @@ Unbought is a Chrome extension for the moment before you pay. On a product or ch
 
 Built for the Consumer track of the CoinGecko × Superteam "Long Tail" hackathon. The launch hook is **No-Buy January**.
 
+## Demo video
+
+[![Watch the Unbought demo on YouTube](docs/video-thumbnail.png)](https://youtu.be/8Mic2FQVLpw)
+
+**[Watch the 2-minute demo on YouTube](https://youtu.be/8Mic2FQVLpw)**: the tag on a live shop, a practice skip, a real devnet receipt on Solana, the mainnet dry run, and the jar.
+
 | Sticker on a live shop (Allbirds) | The jar |
 |---|---|
 | ![Unbought on Allbirds](docs/screenshots/6-live-www.allbirds.com.png) | ![The jar](docs/screenshots/5-jar.png) |
