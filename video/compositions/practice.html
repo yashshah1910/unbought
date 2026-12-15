@@ -1,0 +1,91 @@
+<template>
+  <style>
+
+    @font-face { font-family: 'Archivo'; src: url('assets/fonts/archivo-latin.woff2') format('woff2');
+      font-weight: 100 900; font-stretch: 62% 125%;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+    @font-face { font-family: 'Archivo'; src: url('assets/fonts/archivo-latin-ext.woff2') format('woff2');
+      font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0100-02BA, U+20A0-20AB, U+20AD-20C4; }
+
+
+    #root { position: absolute; inset: 0; font-family: 'Archivo', sans-serif; color: #F6F4EE; }
+    .head { position: absolute; left: 180px; top: 34px; width: 1560px; height: 148px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; }
+    .hl { display: flex; flex-direction: column; gap: 6px; }
+    .kicker { font-size: 25px; font-weight: 700; color: #FFD83D; letter-spacing: 0.01em; }
+    .title { font-size: 70px; font-weight: 850; font-stretch: 68%; line-height: 0.95; letter-spacing: -0.005em; }
+    .title .w { display: inline-block; margin-right: 0.2em; }
+    .caps { position: relative; width: 640px; height: 92px; }
+    .cap { position: absolute; left: 0; right: 0; bottom: 4px; font-size: 27px; line-height: 1.32; color: #9AA3B5; }
+    .cap b { color: #F6F4EE; font-weight: 650; }
+    .win { position: absolute; left: 180px; top: 200px; width: 1560px; height: 854px;
+      border-radius: 16px; overflow: hidden; background: #fff;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 40px 110px rgba(0, 0, 0, 0.55); }
+    .bar { position: absolute; left: 0; right: 0; top: 0; height: 40px; background: #E9EAEE;
+      display: flex; align-items: center; padding: 0 18px; }
+    .url { margin: 0 auto; width: 620px; height: 26px; border-radius: 13px; background: #fff;
+      font-size: 15px; color: #4A5266; display: flex; align-items: center; justify-content: center; }
+    .ext { position: absolute; right: 16px; top: 9px; width: 22px; height: 22px; }
+    .view { position: absolute; left: 0; top: 40px; width: 1560px; height: 814px; overflow: hidden; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .note { position: absolute; display: flex; align-items: center; }
+    .note .t { background: #FFD83D; color: #1D2433; font-weight: 750; font-size: 27px; padding: 11px 22px 11px 40px;
+      border-radius: 10px 14px 14px 10px; white-space: nowrap; position: relative;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
+    .note .t::before { content: ''; position: absolute; left: 14px; top: 50%; width: 12px; height: 12px;
+      margin-top: -6px; border-radius: 50%; border: 3px solid #1D2433; box-sizing: border-box; background: #fff; }
+
+
+  </style>
+  <div id="root" data-composition-id="practice" data-width="1920" data-height="1080">
+    <div id="practice-layer" class="clip" data-start="0" data-duration="21.6" data-track-index="0" style="position:absolute; inset:0">
+      <div class="head" id="practice-head">
+        <div class="hl">
+          <div class="kicker" id="practice-kicker">Skip it, stack it</div>
+          <div class="title" id="practice-title"><span class="w">Practice:</span><span class="w">no</span><span class="w">wallet,</span><span class="w">no</span><span class="w">money</span><span class="w">moves</span></div>
+        </div>
+        <div class="caps">
+          <div class="cap" id="practice-cap0">A demo shop: <b>₦45,000</b> earbuds. The tag waits as a small tab, then opens.</div>
+          <div class="cap" id="practice-cap1"><b>Gold, S&P 500, Bitcoin, Dollars</b>, or kept as cash.</div>
+          <div class="cap" id="practice-cap2">Switch between <b>1, 3 and 5 years</b> ago.</div>
+          <div class="cap" id="practice-cap3"><b>Skip it, stack it:</b> the earbuds go in your Gold jar at today's price.</div>
+        </div>
+      </div>
+    </div>
+    <div class="win" id="practice-win">
+      <div class="bar"><div class="url" data-layout-ignore>localhost:8787/demo-shop/product</div><img class="ext" src="assets/fonts/icon128.png" alt="" /></div>
+      <div class="view"><div class="cam" id="practice-cam">
+          <video id="practice-v-practice" class="clip" src="assets/clips/practice.mp4" data-start="0.00" data-duration="21.6" data-media-start="2.0" data-track-index="1" muted playsinline></video>
+      </div></div>
+    </div>
+    <div id="practice-n0" class="clip note" data-start="4.6" data-duration="2.8" data-track-index="3" style="right: 860px; top: 582px"><div class="t">Your default jar comes first</div></div>
+    <div id="practice-n1" class="clip note" data-start="7.8" data-duration="6.0" data-track-index="3" style="right: 860px; top: 458px"><div class="t">1y, 3y, 5y: the same span for every jar</div></div>
+    <div id="practice-n2" class="clip note" data-start="18.0" data-duration="3.4" data-track-index="3" style="right: 606px; top: 932px"><div class="t">Added to your Gold jar</div></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#practice-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.25, ease: "power4.out" }, 0.1);
+    tl.fromTo("#practice-title .w", { opacity: 0, y: 18, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "expo.out", stagger: 0.06 }, 0.2);
+    tl.to("#practice-head .hl", { opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power3.in" }, 21.200000000000003);
+    tl.fromTo("#practice-n0 .t", { opacity: 0, x: 24, rotation: -4, filter: "blur(6px)" }, { opacity: 1, x: 0, rotation: 0, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.6)" }, 4.619999999999999);
+    tl.to("#practice-n0 .t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 7.18);
+    tl.fromTo("#practice-n1 .t", { opacity: 0, x: 24, rotation: -4, filter: "blur(6px)" }, { opacity: 1, x: 0, rotation: 0, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.6)" }, 7.819999999999999);
+    tl.to("#practice-n1 .t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 13.58);
+    tl.fromTo("#practice-n2 .t", { opacity: 0, x: 24, rotation: -4, filter: "blur(6px)" }, { opacity: 1, x: 0, rotation: 0, filter: "blur(0px)", duration: 0.5, ease: "back.out(1.6)" }, 18.02);
+    tl.to("#practice-n2 .t", { opacity: 0, filter: "blur(6px)", duration: 0.18, ease: "power3.in" }, 21.18);
+    tl.fromTo("#practice-cap0", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 0.4);
+    tl.to("#practice-cap0", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 4.15);
+    tl.fromTo("#practice-cap1", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 4.4);
+    tl.to("#practice-cap1", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 7.35);
+    tl.fromTo("#practice-cap2", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 7.6);
+    tl.to("#practice-cap2", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 14.35);
+    tl.fromTo("#practice-cap3", { opacity: 0, y: 14, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, 14.6);
+    tl.to("#practice-cap3", { opacity: 0, y: -10, filter: "blur(6px)", duration: 0.22, ease: "power3.in" }, 21.150000000000002);
+    tl.to("#practice-cam", { scale: 1.6, x: -933.1, y: -182.8, duration: 1.0, ease: "power3.inOut" }, 2.4);
+    tl.to("#practice-cam", { scale: 1, x: 0.0, y: 0.0, duration: 0.9, ease: "power3.inOut" }, 14.4);
+
+    window.__timelines["practice"] = tl;
+  </script>
+</template>

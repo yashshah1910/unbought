@@ -1,0 +1,80 @@
+<template>
+  <style>
+
+    @font-face { font-family: 'Archivo'; src: url('assets/fonts/archivo-latin.woff2') format('woff2');
+      font-weight: 100 900; font-stretch: 62% 125%;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+    @font-face { font-family: 'Archivo'; src: url('assets/fonts/archivo-latin-ext.woff2') format('woff2');
+      font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0100-02BA, U+20A0-20AB, U+20AD-20C4; }
+
+
+    #root { position: absolute; inset: 0; font-family: 'Archivo', sans-serif; color: #F6F4EE; }
+    .head { position: absolute; left: 180px; top: 34px; width: 1560px; height: 148px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; }
+    .hl { display: flex; flex-direction: column; gap: 6px; }
+    .kicker { font-size: 25px; font-weight: 700; color: #FFD83D; letter-spacing: 0.01em; }
+    .title { font-size: 70px; font-weight: 850; font-stretch: 68%; line-height: 0.95; letter-spacing: -0.005em; }
+    .title .w { display: inline-block; margin-right: 0.2em; }
+    .caps { position: relative; width: 640px; height: 92px; }
+    .cap { position: absolute; left: 0; right: 0; bottom: 4px; font-size: 27px; line-height: 1.32; color: #9AA3B5; }
+    .cap b { color: #F6F4EE; font-weight: 650; }
+    .win { position: absolute; left: 180px; top: 200px; width: 1560px; height: 854px;
+      border-radius: 16px; overflow: hidden; background: #fff;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 40px 110px rgba(0, 0, 0, 0.55); }
+    .bar { position: absolute; left: 0; right: 0; top: 0; height: 40px; background: #E9EAEE;
+      display: flex; align-items: center; padding: 0 18px; }
+    .url { margin: 0 auto; width: 620px; height: 26px; border-radius: 13px; background: #fff;
+      font-size: 15px; color: #4A5266; display: flex; align-items: center; justify-content: center; }
+    .ext { position: absolute; right: 16px; top: 9px; width: 22px; height: 22px; }
+    .view { position: absolute; left: 0; top: 40px; width: 1560px; height: 814px; overflow: hidden; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .note { position: absolute; display: flex; align-items: center; }
+    .note .t { background: #FFD83D; color: #1D2433; font-weight: 750; font-size: 27px; padding: 11px 22px 11px 40px;
+      border-radius: 10px 14px 14px 10px; white-space: nowrap; position: relative;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
+    .note .t::before { content: ''; position: absolute; left: 14px; top: 50%; width: 12px; height: 12px;
+      margin-top: -6px; border-radius: 50%; border: 3px solid #1D2433; box-sizing: border-box; background: #fff; }
+
+
+    .h { position: absolute; left: 150px; top: 110px; width: 1620px; }
+    .h .kicker { margin-bottom: 14px; }
+    .h .title { font-size: 104px; }
+    .sub { margin-top: 20px; font-size: 31px; color: #9AA3B5; max-width: 1400px; line-height: 1.35; }
+    .grid { position: absolute; left: 150px; top: 480px; width: 1620px; display: grid;
+      grid-template-columns: 1fr 1fr; column-gap: 36px; row-gap: 20px; }
+    .card { background: #1D2433; border-radius: 14px; padding: 20px 26px; border-left: 6px solid #FFD83D; }
+    .card .f { font-size: 28px; font-weight: 650; color: #F6F4EE; }
+    .card .e { margin-top: 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 20px; color: #FFD83D; }
+
+  </style>
+  <div id="root" data-composition-id="coingecko" data-width="1920" data-height="1080">
+    <div id="cg-layer" class="clip" data-start="0" data-duration="12.0" data-track-index="0" style="position:absolute; inset:0">
+      <div class="h">
+        <div class="kicker" id="cg-kicker">CoinGecko API</div>
+        <div class="title" id="cg-title"><span class="w">Every</span><span class="w">number</span><span class="w">on</span><span class="w">screen</span><span class="w">is</span><span class="w">CoinGecko's</span></div>
+        <div class="sub" id="cg-sub">History is pulled in the shopper's own currency, so a falling naira shows up in the numbers. The key stays in the local server, never in the browser.</div>
+      </div>
+      <div class="grid" id="cg-grid">
+        <div class="card"><div class="f">"Put away 1, 3 or 5 years ago", priced in your own currency</div><div class="e">GET /coins/{id}/market_chart?vs_currency=ngn&amp;days=1825</div></div>
+        <div class="card"><div class="f">Currencies CoinGecko has no history for, converted</div><div class="e">GET /exchange_rates</div></div>
+        <div class="card"><div class="f">The real Solana token for each jar: XAUt0, SPYx, cbBTC</div><div class="e">GET /rwas/{id}?tokens=true</div></div>
+        <div class="card"><div class="f">Fair-price check: the Jupiter quote vs CoinGecko</div><div class="e">GET /simple/price + /onchain/simple/networks/solana/token_price/{mint}</div></div>
+        <div class="card"><div class="f">Token decimals for that maths</div><div class="e">GET /onchain/networks/solana/tokens/{mint}</div></div>
+        <div class="card"><div class="f">What your jar is worth today</div><div class="e">GET /simple/price?ids=...&amp;vs_currencies=ngn</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#cg-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.15);
+    tl.fromTo("#cg-title .w", { opacity: 0, y: 16, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out", stagger: 0.06 }, 0.3);
+    tl.fromTo("#cg-sub", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.3, ease: "power4.out" }, 1.1);
+    tl.fromTo("#cg-grid .card", { opacity: 0, y: 24, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "expo.out", stagger: 0.55 }, 2.0);
+    tl.fromTo("#cg-grid", { scale: 1 }, { scale: 1.02, transformOrigin: "50% 0%", duration: 9.8, ease: "none" }, 2.0);
+    tl.to("#cg-layer > *", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 11.7);
+
+    window.__timelines["coingecko"] = tl;
+  </script>
+</template>

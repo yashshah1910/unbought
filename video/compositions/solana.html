@@ -1,0 +1,79 @@
+<template>
+  <style>
+
+    @font-face { font-family: 'Archivo'; src: url('assets/fonts/archivo-latin.woff2') format('woff2');
+      font-weight: 100 900; font-stretch: 62% 125%;
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122, U+2212; }
+    @font-face { font-family: 'Archivo'; src: url('assets/fonts/archivo-latin-ext.woff2') format('woff2');
+      font-weight: 100 900; font-stretch: 62% 125%; unicode-range: U+0100-02BA, U+20A0-20AB, U+20AD-20C4; }
+
+
+    #root { position: absolute; inset: 0; font-family: 'Archivo', sans-serif; color: #F6F4EE; }
+    .head { position: absolute; left: 180px; top: 34px; width: 1560px; height: 148px;
+      display: flex; align-items: flex-end; justify-content: space-between; gap: 60px; }
+    .hl { display: flex; flex-direction: column; gap: 6px; }
+    .kicker { font-size: 25px; font-weight: 700; color: #FFD83D; letter-spacing: 0.01em; }
+    .title { font-size: 70px; font-weight: 850; font-stretch: 68%; line-height: 0.95; letter-spacing: -0.005em; }
+    .title .w { display: inline-block; margin-right: 0.2em; }
+    .caps { position: relative; width: 640px; height: 92px; }
+    .cap { position: absolute; left: 0; right: 0; bottom: 4px; font-size: 27px; line-height: 1.32; color: #9AA3B5; }
+    .cap b { color: #F6F4EE; font-weight: 650; }
+    .win { position: absolute; left: 180px; top: 200px; width: 1560px; height: 854px;
+      border-radius: 16px; overflow: hidden; background: #fff;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.08), 0 40px 110px rgba(0, 0, 0, 0.55); }
+    .bar { position: absolute; left: 0; right: 0; top: 0; height: 40px; background: #E9EAEE;
+      display: flex; align-items: center; padding: 0 18px; }
+    .url { margin: 0 auto; width: 620px; height: 26px; border-radius: 13px; background: #fff;
+      font-size: 15px; color: #4A5266; display: flex; align-items: center; justify-content: center; }
+    .ext { position: absolute; right: 16px; top: 9px; width: 22px; height: 22px; }
+    .view { position: absolute; left: 0; top: 40px; width: 1560px; height: 814px; overflow: hidden; }
+    .cam { position: absolute; inset: 0; transform-origin: 0 0; }
+    .cam video { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; }
+    .note { position: absolute; display: flex; align-items: center; }
+    .note .t { background: #FFD83D; color: #1D2433; font-weight: 750; font-size: 27px; padding: 11px 22px 11px 40px;
+      border-radius: 10px 14px 14px 10px; white-space: nowrap; position: relative;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35); }
+    .note .t::before { content: ''; position: absolute; left: 14px; top: 50%; width: 12px; height: 12px;
+      margin-top: -6px; border-radius: 50%; border: 3px solid #1D2433; box-sizing: border-box; background: #fff; }
+
+
+    .h { position: absolute; left: 150px; top: 120px; }
+    .h .kicker { margin-bottom: 14px; color: #4CC38A; }
+    .h .title { font-size: 104px; }
+    .grid { position: absolute; left: 150px; top: 380px; width: 1620px; display: grid;
+      grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+    .card { background: #1D2433; border-radius: 16px; padding: 28px 30px; min-height: 250px; }
+    .card .f { font-size: 44px; font-weight: 820; font-stretch: 70%; color: #F6F4EE; line-height: 1.02; }
+    .card .d { margin-top: 14px; font-size: 26px; line-height: 1.4; color: #9AA3B5; }
+    .card .tick { width: 48px; height: 6px; border-radius: 3px; background: #4CC38A; margin-bottom: 20px; }
+
+  </style>
+  <div id="root" data-composition-id="solana" data-width="1920" data-height="1080">
+    <div id="sol-layer" class="clip" data-start="0" data-duration="11.0" data-track-index="0" style="position:absolute; inset:0">
+      <div class="h">
+        <div class="kicker" id="sol-kicker">Solana</div>
+        <div class="title" id="sol-title"><span class="w">A</span><span class="w">skip</span><span class="w">you</span><span class="w">can</span><span class="w">prove</span></div>
+      </div>
+      <div class="grid" id="sol-grid">
+        <div class="card"><div class="tick"></div><div class="f">A receipt for every skip</div><div class="d">An SPL Memo, signed by your wallet: the jar, the amount and a salted hash. Never what the item was.</div></div>
+        <div class="card"><div class="tick"></div><div class="f">Jupiter Swap API v2</div><div class="d">On mainnet the swap and the receipt are one v0 transaction: they land together or not at all.</div></div>
+        <div class="card"><div class="tick"></div><div class="f">Fair before you sign</div><div class="d">The quote is checked against CoinGecko first. Over 2.5% and Unbought flags it.</div></div>
+        <div class="card"><div class="tick"></div><div class="f">A relay that only forwards its own</div><div class="d">The server refuses any transaction it didn't build, or that the owner didn't sign.</div></div>
+        <div class="card"><div class="tick"></div><div class="f">Phantom, Solflare, Backpack</div><div class="d">Or a built-in devnet test wallet, with an optional fee sponsor so a brand-new wallet can sign.</div></div>
+        <div class="card"><div class="tick"></div><div class="f">The jar lives on chain too</div><div class="d">Your skips can be rebuilt from the wallet's unbought:v1 memos.</div></div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#sol-kicker", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power4.out" }, 0.15);
+    tl.fromTo("#sol-title .w", { opacity: 0, y: 16, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "expo.out", stagger: 0.06 }, 0.3);
+    tl.fromTo("#sol-grid .card", { opacity: 0, y: 30, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.out", stagger: 0.7 }, 1.0);
+    tl.fromTo("#sol-grid .tick", { scaleX: 0, transformOrigin: "0 50%" }, { scaleX: 1, duration: 0.4, ease: "expo.out", stagger: 0.7 }, 1.15);
+    tl.fromTo("#sol-grid", { scale: 1 }, { scale: 1.02, duration: 9.6, ease: "none" }, 1.0);
+    tl.to("#sol-layer > *", { opacity: 0, filter: "blur(10px)", duration: 0.25, ease: "power3.in" }, 10.7);
+
+    window.__timelines["solana"] = tl;
+  </script>
+</template>
