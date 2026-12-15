@@ -90,17 +90,6 @@ Responses are cached (60 s for prices, 1 h for history), so a page view costs al
 - **The jar can be rebuilt from the chain.** `GET /api/receipts?owner=…` scans the wallet's transactions for `unbought:v1` memos.
 - **Wallets:** Phantom, Solflare and Backpack through their injected providers, plus a devnet-only test wallet kept in the page's local storage. Wallets don't inject into `chrome-extension://` pages, so signing happens on the local server's page, which then reports the receipt back to the extension.
 
-## 3-minute demo script
-
-| Time | What happens |
-|---|---|
-| 0:00–0:20 | "It's 11 pm, there's a ₦165,000 phone in your Konga cart, and January is No-Buy month." Show the live Konga page with the yellow tag peeking in. |
-| 0:20–0:55 | Open the tag: "Skip it, and ₦165,000 stays yours." Switch between 1y, 3y and 5y. Gold ₦1.1M, Dollars ₦550k, Kept as naira ₦165k. "That's the naira's fall, in CoinGecko's own NGN history. Same span for every jar, and losses show as losses. Past results don't predict future ones." |
-| 0:55–1:20 | Demo shop, product page then checkout: the tag opens by itself on the order total. Press **Skip it, stack it** in practice mode: "Added to your Gold jar. No wallet needed." |
-| 1:20–2:10 | Switch to real mode. The stack page shows "Put $120.93 into Gold", then the fair-price check: "Fair price: 0.1% over CoinGecko", with the token verified by CoinGecko (XAUt0 by Tether) and the Jupiter route. Sign with the wallet on devnet, then open the receipt on Solana Explorer and point at the memo. Then the mainnet dry run: the real Jupiter swap plus memo in one transaction, simulated, with its size and compute units. |
-| 2:10–2:40 | The jar: things you didn't buy, worth today, streak, No-Buy January calendar, receipts, **Make them real**, share card. |
-| 2:40–3:00 | Close: CoinGecko history in the shopper's currency, RWA mints, and the onchain fair-price check; Jupiter v2 plus Memo on Solana. "It runs from this README with no keys." |
-
 ## Tests
 
 ```bash
